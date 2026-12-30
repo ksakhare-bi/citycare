@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand Palette (adapted from anjushahani.com — warm cream, burgundy, blush & berry) */
+  --color-primary-blue: #4b0e1e; /* 15.21:1 on white, 14.21:1 on #fbf7ec */
+  --color-primary-blue-hover: #8b3a62; /* 7.29:1 with white text */
+  --color-primary-teal: #6a1b47; /* 11.29:1 with white text — focus rings & accents */
+  --color-primary-teal-text: #7a1430; /* 10.66:1 on white, 9.96:1 on #fbf7ec, 8.96:1 on #f6e8ea */
+  --color-accent-teal: #cc0066; /* 5.59:1 on white, 5.22:1 on #fbf7ec — interactive berry accent */
+  --color-soft-blue: #f6e8ea; /* soft blush wash (hero, icon tiles) */
+  --color-soft-blue-subtle: #fce7f3; /* soft pink tint (section bands, hover fills) */
+  --color-soft-teal: #fdf2f8; /* airy blush-white badge wash */
+
+  /* Neutrals (warm cream canvas, deep burgundy headings, charcoal body) */
+  --color-dark-text: #4b0e1e; /* 14.21:1 on #fbf7ec, 15.21:1 on white */
+  --color-body-text: #1f1f1f; /* 15.40:1 on #fbf7ec, 16.48:1 on white */
+  --color-muted-text: #5a4a4e; /* 7.77:1 on #fbf7ec, 8.32:1 on white */
+  --color-muted-on-soft: #4b383e; /* warm dark muted text on #f6e8ea */
+  --color-border-subtle: #fbcfe8; /* blush divider from reference footer & forms */
+  --color-border-strong: #f0b8d4; /* stronger blush divider */
+  --color-page-bg: #fbf7ec; /* warm cream/ivory main canvas */
+  --color-surface: #ffffff;
+
+  /* Semantic Status (WCAG AA darkened for small text & buttons) */
+  --color-success: #047857; /* 5.48:1 with white text */
+  --color-success-bg: #ecfdf5;
+  --color-warning: #b45309; /* 5.02:1 with white text */
+  --color-warning-text: #92400e; /* 6.37:1 on #fef3c7 */
+  --color-warning-bg: #fef3c7;
+  --color-emergency: #dc2626; /* 4.83:1 with white, 4.51:1 on #fbf7ec - emergency only */
+  --color-emergency-hover: #b91c1c; /* 6.47:1 with white, 6.04:1 on #fbf7ec */
+  --color-disabled-bg: #9c8c90;
+
+  /* Typography */
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Elevation */
+  --shadow-card: 0 1px 3px rgba(75, 14, 30, 0.08),
+    0 1px 2px rgba(75, 14, 30, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(75, 14, 30, 0.12);
+  --shadow-modal: 0 20px 40px rgba(75, 14, 30, 0.16);
+
+  /* Radii */
+  --radius-btn: 8px;
+  --radius-input: 8px;
+  --radius-card: 12px;
+  --radius-modal: 16px;
+  --radius-pill: 999px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-page-bg);
+    color: var(--color-body-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+    background-color: var(--color-page-bg);
+    color: var(--color-body-text);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-dark-text);
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-teal);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background: var(--color-primary-blue);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
