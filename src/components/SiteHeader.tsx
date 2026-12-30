@@ -283,11 +283,30 @@ export function SiteHeader({
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileExpandedId, setMobileExpandedId] = useState<string | null>(null);
+  const [backdropTop, setBackdropTop] = useState<number>(0);
 
   const headerRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<number | null>(null);
 
   const activeGroup = NAV_GROUPS.find((g) => g.id === openMenuId) ?? null;
+
+  useEffect(() => {
+    if (!openMenuId) return;
+
+    const updateBackdropTop = () => {
+      if (headerRef.current) {
+        setBackdropTop(headerRef.current.getBoundingClientRect().bottom);
+      }
+    };
+
+    updateBackdropTop();
+    window.addEventListener('resize', updateBackdropTop);
+    window.addEventListener('scroll', updateBackdropTop, { passive: true });
+    return () => {
+      window.removeEventListener('resize', updateBackdropTop);
+      window.removeEventListener('scroll', updateBackdropTop);
+    };
+  }, [openMenuId]);
 
   const clearCloseTimer = () => {
     if (closeTimerRef.current !== null) {
@@ -298,6 +317,9 @@ export function SiteHeader({
 
   const openMenu = (id: string) => {
     clearCloseTimer();
+    if (headerRef.current) {
+      setBackdropTop(headerRef.current.getBoundingClientRect().bottom);
+    }
     setLocationOpen(false);
     setOpenMenuId(id);
   };
@@ -581,11 +603,11 @@ export function SiteHeader({
             })}
           </ul>
 
-          <div className="py-2 shrink-0">
+          <div className="py-1.5 shrink-0">
             <Button
               size="compact"
               onClick={() => onOpenBooking()}
-              className="px-4 sm:py-1! xl:px-5"
+              className="px-4 xl:px-5"
             >
               Book Appointment
             </Button>
@@ -595,11 +617,12 @@ export function SiteHeader({
         {/* Centered Container-Width Floating Mega-Menu Panel + Dimmed Backdrop */}
         {activeGroup && (
           <>
-            {/* Dimmed backdrop below header */}
+            {/* Dimmed backdrop anchored exactly below the sticky header */}
             <div
               aria-hidden="true"
               onClick={() => setOpenMenuId(null)}
-              className="fixed inset-x-0 bottom-0 top-[113px] z-30 bg-black/50 backdrop-blur-[1px]"
+              style={{ top: backdropTop }}
+              className="fixed inset-x-0 bottom-0 z-30 bg-black/50 backdrop-blur-[1px]"
             />
 
             {/* Floating mega-menu aligned to header container width */}
