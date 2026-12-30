@@ -83,7 +83,7 @@ export function LandingPageClient() {
 
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-[#0d1924]/75 via-[#12202c]/65 to-[#0d1924]/85"
+              className="absolute inset-0 bg-gradient-to-b from-[#0d1924]/65 via-[#12202c]/65 to-[#0d1924]/65"
             />
 
             <div className="relative z-10 mx-auto flex w-full max-w-[920px] flex-1 flex-col items-center justify-center px-5 py-12 text-center sm:px-6 md:py-16">

@@ -625,7 +625,7 @@ export function SiteHeader({
             <div
               aria-hidden="true"
               onClick={() => setOpenMenuId(null)}
-              className="fixed inset-x-0 bottom-0 top-[113px] z-30 bg-[#0f172a]/45 backdrop-blur-[1px]"
+              className="fixed inset-x-0 bottom-0 top-[113px] z-30 bg-black/50 backdrop-blur-[1px]"
             />
 
             {/* Floating mega-menu aligned to header container width */}

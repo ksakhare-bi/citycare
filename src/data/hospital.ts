@@ -103,7 +103,7 @@ export const HOSPITAL_INFO = {
    * '/videos/hero-hospital.mp4' (or a verified HTTPS MP4 URL) to enable the hero video.
    * Falls back automatically to /images/hero-banner.jpg on error, mobile, or reduced motion.
    */
-  heroVideoSrc: '',
+  heroVideoSrc: '/images/hero.mp4',
   parkingNote:
     'Covered patient parking at Gate 2 with wheelchair-friendly lobby access and dedicated ambulance bay at Gate 1.',
 };

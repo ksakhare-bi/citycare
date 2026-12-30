@@ -55,7 +55,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-dark-text/45 p-0 sm:p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4 backdrop-blur-[2px]"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -68,7 +68,7 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`relative w-full ${maxWidthClass} max-h-[92vh] overflow-y-auto rounded-t-[16px] sm:rounded-[16px] bg-white p-5 sm:p-6 shadow-[0_20px_40px_rgba(75,14,30,0.15)] focus:outline-none`}
+        className={`relative w-full ${maxWidthClass} max-h-[92vh] overflow-y-auto rounded-t-[16px] sm:rounded-[16px] bg-white p-5 sm:p-6 shadow-[0_20px_40px_rgba(15,23,42,0.15)] focus:outline-none`}
       >
         <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-3">
           <div>
