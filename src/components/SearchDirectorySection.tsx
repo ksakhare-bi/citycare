@@ -1,8 +1,13 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { Calendar, Search } from 'lucide-react';
-import { AZ_CONDITIONS, POPULAR_SEARCHES } from '@/data/hospital';
+import Link from 'next/link';
+import { ArrowRight, Search } from 'lucide-react';
+import { AZ_CONDITIONS, POPULAR_SEARCHES, SPECIALTIES } from '@/data/hospital';
+
+const SPECIALTY_SLUG_BY_NAME = new Map(
+  SPECIALTIES.map((spec) => [spec.name, spec.id])
+);
 
 interface SearchDirectorySectionProps {
   onOpenSearch: () => void;
@@ -127,28 +132,54 @@ export function SearchDirectorySection({
               </div>
 
               <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {filteredByLetter.map((item) => (
-                  <li key={`${item.letter}-${item.term}`}>
-                    <button
-                      type="button"
-                      onClick={() => onBookSpecialty(item.specialty)}
-                      className="flex w-full items-center justify-between gap-3 rounded-[10px] border border-border-subtle bg-page-bg px-4 py-3 text-left transition-colors hover:border-primary-blue hover:bg-soft-blue-subtle cursor-pointer"
-                    >
-                      <div>
-                        <span className="block text-[15px] font-semibold text-dark-text">
-                          {item.term}
-                        </span>
-                        <span className="block text-[14px] text-muted-text">
-                          {item.specialty}
-                        </span>
-                      </div>
-                      <Calendar
-                        className="h-4 w-4 shrink-0 text-primary-blue"
-                        aria-hidden="true"
-                      />
-                    </button>
-                  </li>
-                ))}
+                {filteredByLetter.map((item) => {
+                  const slug = SPECIALTY_SLUG_BY_NAME.get(item.specialty);
+                  if (slug) {
+                    return (
+                      <li key={`${item.letter}-${item.term}`}>
+                        <Link
+                          href={`/specialities/${slug}`}
+                          className="flex w-full items-center justify-between gap-3 rounded-[10px] border border-border-subtle bg-page-bg px-4 py-3 text-left transition-colors hover:border-primary-blue hover:bg-soft-blue-subtle"
+                        >
+                          <div>
+                            <span className="block text-[15px] font-semibold text-dark-text">
+                              {item.term}
+                            </span>
+                            <span className="block text-[14px] text-muted-text">
+                              {item.specialty}
+                            </span>
+                          </div>
+                          <ArrowRight
+                            className="h-4 w-4 shrink-0 text-primary-blue"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </li>
+                    );
+                  }
+                  return (
+                    <li key={`${item.letter}-${item.term}`}>
+                      <button
+                        type="button"
+                        onClick={() => onBookSpecialty(item.specialty)}
+                        className="flex w-full items-center justify-between gap-3 rounded-[10px] border border-border-subtle bg-page-bg px-4 py-3 text-left transition-colors hover:border-primary-blue hover:bg-soft-blue-subtle cursor-pointer"
+                      >
+                        <div>
+                          <span className="block text-[15px] font-semibold text-dark-text">
+                            {item.term}
+                          </span>
+                          <span className="block text-[14px] text-muted-text">
+                            {item.specialty}
+                          </span>
+                        </div>
+                        <ArrowRight
+                          className="h-4 w-4 shrink-0 text-primary-blue"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}

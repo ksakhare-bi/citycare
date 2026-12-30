@@ -15,7 +15,6 @@ import {
   Star,
 } from 'lucide-react';
 import {
-  CASHLESS_PARTNERS,
   FEATURED_DOCTORS,
   HEALTH_PACKAGES,
   HOSPITAL_INFO,
@@ -233,7 +232,10 @@ export function LandingPageClient() {
                   key={pkg.id}
                   className="group flex h-full flex-col"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-soft-blue">
+                  <Link
+                    href="/packages"
+                    className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-soft-blue"
+                  >
                     <Image
                       src={pkg.image}
                       alt={pkg.imageAlt}
@@ -241,9 +243,11 @@ export function LandingPageClient() {
                       sizes="(max-width: 767px) 100vw, 390px"
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
-                  </div>
+                  </Link>
                   <h3 className="mt-4 text-[19px] font-bold leading-[1.3] text-dark-text">
-                    {pkg.title}
+                    <Link href="/packages" className="hover:text-primary-blue hover:underline">
+                      {pkg.title}
+                    </Link>
                   </h3>
                   <p className="mt-1.5 flex-1 text-[15px] leading-[1.55] text-body-text">
                     {pkg.summary}
@@ -264,17 +268,19 @@ export function LandingPageClient() {
               ))}
             </div>
 
-            <div className="mt-9 text-center">
-              <Button
-                onClick={() =>
-                  showNotice(
-                    'Cashless insurance & TPA desk',
-                    `40+ partners including ${CASHLESS_PARTNERS.slice(0, 4).join(', ')} and more. Call ${HOSPITAL_INFO.opdPhoneDisplay} for a quick coverage check.`
-                  )
-                }
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/packages"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] bg-primary-blue px-6 text-[15px] font-semibold text-white transition-colors hover:bg-primary-blue-hover whitespace-nowrap"
+              >
+                View All Packages
+              </Link>
+              <Link
+                href="/packages#cashless-insurance"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] border-[1.5px] border-primary-blue bg-white px-6 text-[15px] font-semibold text-primary-blue transition-colors hover:bg-soft-blue-subtle whitespace-nowrap"
               >
                 Check Cashless Insurance
-              </Button>
+              </Link>
             </div>
           </div>
         </section>
@@ -347,20 +353,27 @@ export function LandingPageClient() {
                   className="flex h-full flex-col overflow-hidden rounded-[14px] border border-border-subtle bg-white shadow-[0_1px_3px_rgba(75,14,30,0.08)] transition-shadow hover:shadow-[0_4px_12px_rgba(75,14,30,0.12)]"
                 >
                   <div className="relative aspect-[4/3] w-full bg-soft-blue">
-                    <Image
-                      src={doctor.photo}
-                      alt={doctor.photoAlt}
-                      fill
-                      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 390px"
-                      className="object-cover object-top"
-                    />
+                    <Link href={`/doctors/${doctor.id}`} className="block h-full w-full">
+                      <Image
+                        src={doctor.photo}
+                        alt={doctor.photoAlt}
+                        fill
+                        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 390px"
+                        className="object-cover object-top"
+                      />
+                    </Link>
                   </div>
 
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <h3 className="text-[18px] font-semibold leading-[1.35] text-dark-text">
-                          {doctor.name}
+                          <Link
+                            href={`/doctors/${doctor.id}`}
+                            className="hover:text-primary-blue hover:underline"
+                          >
+                            {doctor.name}
+                          </Link>
                         </h3>
                         <p className="mt-0.5 text-[15px] font-medium text-primary-teal-text">
                           {doctor.specialty}
@@ -399,14 +412,12 @@ export function LandingPageClient() {
                     </dl>
 
                     <div className="mt-5 grid grid-cols-2 gap-2.5 pt-2">
-                      <Button
-                        variant="secondary"
-                        size="compact"
-                        onClick={() => setSelectedDoctor(doctor)}
-                        className="w-full px-3"
+                      <Link
+                        href={`/doctors/${doctor.id}`}
+                        className="inline-flex min-h-[44px] md:min-h-[40px] w-full items-center justify-center rounded-[8px] border-[1.5px] border-primary-blue bg-white px-3 text-[15px] font-semibold text-primary-blue transition-colors hover:bg-soft-blue-subtle whitespace-nowrap"
                       >
                         View Profile
-                      </Button>
+                      </Link>
                       <Button
                         size="compact"
                         onClick={() =>
@@ -423,6 +434,15 @@ export function LandingPageClient() {
                   </div>
                 </article>
               ))}
+            </div>
+
+            <div className="mt-9 text-center">
+              <Link
+                href="/doctors"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] border-[1.5px] border-primary-blue bg-white px-6 text-[15px] font-semibold text-primary-blue transition-colors hover:bg-soft-blue-subtle"
+              >
+                View All Specialists
+              </Link>
             </div>
           </div>
         </section>

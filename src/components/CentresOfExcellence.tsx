@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   Activity,
   ArrowRight,
@@ -265,7 +266,13 @@ export function CentresOfExcellence({
                 </div>
 
                 {/* Primary CTA */}
-                <div className="shrink-0 sm:pt-0.5">
+                <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:pt-0.5">
+                  <Link
+                    href={`/specialities/${active.id}`}
+                    className="inline-flex min-h-[42px] w-full items-center justify-center rounded-[10px] border-[1.5px] border-primary-blue bg-white px-4 text-[14px] font-semibold text-primary-blue transition-colors hover:bg-soft-blue-subtle sm:w-auto whitespace-nowrap"
+                  >
+                    Explore Details
+                  </Link>
                   {isEmergency ? (
                     <a
                       href={HOSPITAL_INFO.emergencyPhoneHref}

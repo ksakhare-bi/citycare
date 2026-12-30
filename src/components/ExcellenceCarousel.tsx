@@ -2,8 +2,16 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { EXCELLENCE_SLIDES } from '@/data/hospital';
+
+const SLIDE_ROUTES: Record<string, string> = {
+  'pre-visit-checklist': '/patients',
+  'quality-safety': '/about',
+  'cashless-admission': '/packages#cashless-insurance',
+  'heart-awareness': '/specialities/cardiology',
+};
 
 interface ExcellenceCarouselProps {
   onOpenNotice: (title: string, description: string) => void;
@@ -90,18 +98,27 @@ export function ExcellenceCarousel({
 
                 <div className="mt-3">
                   {active ? (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onOpenNotice(
-                          slide.title,
-                          `${slide.summary} Reviewed by ${slide.reviewedBy}.`
-                        )
-                      }
-                      className="text-[15px] font-semibold text-white underline underline-offset-4 hover:text-border-subtle cursor-pointer"
-                    >
-                      Know More
-                    </button>
+                    SLIDE_ROUTES[slide.id] ? (
+                      <Link
+                        href={SLIDE_ROUTES[slide.id]}
+                        className="text-[15px] font-semibold text-white underline underline-offset-4 hover:text-border-subtle"
+                      >
+                        Know More
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onOpenNotice(
+                            slide.title,
+                            `${slide.summary} Reviewed by ${slide.reviewedBy}.`
+                          )
+                        }
+                        className="text-[15px] font-semibold text-white underline underline-offset-4 hover:text-border-subtle cursor-pointer"
+                      >
+                        Know More
+                      </button>
+                    )
                   ) : (
                     <button
                       type="button"
