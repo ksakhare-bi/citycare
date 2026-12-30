@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   ChevronDown,
   MapPin,
@@ -77,26 +78,26 @@ const NAV_GROUPS: NavGroup[] = [
     columns: [
       {
         links: [
-          { label: 'Find a Cardiologist', action: 'booking', specialty: 'Cardiology' },
-          { label: 'Find an Orthopaedician', action: 'booking', specialty: 'Orthopaedics' },
-          { label: 'Find a Paediatrician', action: 'booking', specialty: 'Paediatrics' },
-          { label: 'Find a Neurologist', action: 'booking', specialty: 'Neurology' },
+          { label: 'Find a Cardiologist', href: '/doctors?specialty=Cardiology' },
+          { label: 'Find an Orthopaedician', href: '/doctors?specialty=Orthopaedics' },
+          { label: 'Find a Paediatrician', href: '/doctors?specialty=Paediatrics' },
+          { label: 'Find a Neurologist', href: '/doctors?specialty=Neurology' },
         ],
       },
       {
         links: [
-          { label: 'Find a Gynaecologist', action: 'booking', specialty: 'Women & Maternity' },
-          { label: 'Find an Oncologist', action: 'booking', specialty: 'Oncology' },
-          { label: 'Find a General Physician', action: 'booking', specialty: 'General Medicine' },
+          { label: 'Find a Gynaecologist', href: '/doctors?specialty=Women%20%26%20Maternity' },
+          { label: 'Find an Oncologist', href: '/doctors?specialty=Oncology' },
+          { label: 'Find a General Physician', href: '/doctors?specialty=General%20Medicine' },
           { label: 'Search by language or name', action: 'search' },
         ],
       },
       {
         links: [
-          { label: 'Featured Specialists', href: '#doctors' },
+          { label: 'All Specialists', href: '/doctors' },
           { label: 'Book an OPD Visit', action: 'booking' },
         ],
-        viewAllHref: '#doctors',
+        viewAllHref: '/doctors',
         viewAllLabel: 'View All',
       },
     ],
@@ -114,41 +115,18 @@ const NAV_GROUPS: NavGroup[] = [
     columns: [
       {
         links: [
-          { label: 'Vijay Nagar Main Campus, Indore', href: '#location' },
-          {
-            label: 'Palasia OPD Clinic, Indore',
-            action: 'notice',
-            noticeTitle: 'Palasia OPD Clinic (Preview)',
-            noticeDescription:
-              'Open Mon–Sat, 9:00 am – 7:00 pm. Paediatrics, diagnostics & pharmacy.',
-          },
-          {
-            label: 'Bhawarkua Care Centre, Indore',
-            action: 'notice',
-            noticeTitle: 'Bhawarkua Care Centre (Preview)',
-            noticeDescription:
-              'Open Mon–Sat, 8:30 am – 6:30 pm. Orthopaedics, physiotherapy & lab tests.',
-          },
+          { label: 'Vijay Nagar Main Campus, Indore', href: '/hospitals' },
+          { label: 'Palasia OPD Clinic, Indore', href: '/hospitals' },
+          { label: 'Bhawarkua Care Centre, Indore', href: '/hospitals' },
         ],
       },
       {
         links: [
-          {
-            label: 'Andheri Diagnostic Hub, Mumbai',
-            action: 'notice',
-            noticeTitle: 'Andheri Diagnostic Hub (Preview)',
-            noticeDescription:
-              'NABL-certified imaging, pathology labs, and specialist tele-consults.',
-          },
-          {
-            label: 'Parking & Gate Directions',
-            action: 'notice',
-            noticeTitle: 'Parking & Directions',
-            noticeDescription: HOSPITAL_INFO.parkingNote,
-          },
+          { label: 'Ujjain Road Diagnostic Hub', href: '/hospitals' },
+          { label: 'Contact & Directions', href: '/contact' },
         ],
-        viewAllHref: '#location',
-        viewAllLabel: 'View Campus Details',
+        viewAllHref: '/hospitals',
+        viewAllLabel: 'View All Locations',
       },
     ],
     promo: {
@@ -169,50 +147,48 @@ const NAV_GROUPS: NavGroup[] = [
         icon: 'shield',
         links: SPECIALTIES.slice(0, 5).map((spec) => ({
           label: spec.name,
-          action: spec.id === 'emergency' ? undefined : ('booking' as const),
-          href: spec.id === 'emergency' ? HOSPITAL_INFO.emergencyPhoneHref : undefined,
-          specialty: spec.name,
+          href: `/specialities/${spec.id}`,
         })),
-        viewAllHref: '#specialties',
+        viewAllHref: '/specialities',
         viewAllLabel: 'View All',
       },
       {
         heading: 'Clinical Specialities',
         icon: 'stethoscope',
         links: [
-          { label: 'Adult Cardiology', action: 'booking', specialty: 'Cardiology' },
-          { label: 'Joint Replacement', action: 'booking', specialty: 'Orthopaedics' },
-          { label: 'Child & Newborn Care', action: 'booking', specialty: 'Paediatrics' },
-          { label: 'Neurology & Stroke', action: 'booking', specialty: 'Neurology' },
-          { label: 'Maternity & PCOS', action: 'booking', specialty: 'Women & Maternity' },
+          { label: 'Cardiology', href: '/specialities/cardiology' },
+          { label: 'Orthopaedics & Joint Care', href: '/specialities/orthopaedics' },
+          { label: 'Paediatrics & Newborn Care', href: '/specialities/paediatrics' },
+          { label: 'Neurology & Stroke', href: '/specialities/neurology' },
+          { label: 'Women & Maternity', href: '/specialities/obstetrics' },
         ],
-        viewAllHref: '#specialties',
+        viewAllHref: '/specialities',
         viewAllLabel: 'View All',
       },
       {
-        heading: 'Procedures & Tests',
+        heading: 'More Departments',
         icon: 'stethoscope',
         links: [
-          { label: 'ECG & Echo Screening', action: 'booking', specialty: 'Cardiology' },
-          { label: 'Digital X-Ray & Spine', action: 'booking', specialty: 'Orthopaedics' },
-          { label: 'Vaccinations', action: 'booking', specialty: 'Paediatrics' },
-          { label: 'Cancer Screening', action: 'booking', specialty: 'Oncology' },
-          { label: 'Annual Health Check', action: 'booking', specialty: 'General Medicine' },
+          { label: 'Oncology & Screening', href: '/specialities/oncology' },
+          { label: 'General Medicine', href: '/specialities/general-medicine' },
+          { label: 'Emergency & Trauma', href: '/specialities/emergency' },
+          { label: 'Preventive Check-ups', href: '/packages' },
+          { label: 'Book a Consult', action: 'booking' },
         ],
-        viewAllHref: '#search-directory',
+        viewAllHref: '/#search-directory',
         viewAllLabel: 'Browse A–Z',
       },
       {
         heading: 'Common Searches',
         icon: 'syringe',
         links: [
-          { label: 'Chest Pain', action: 'search' },
-          { label: 'Knee Pain', action: 'search' },
-          { label: 'Child Fever', action: 'search' },
-          { label: 'High Blood Pressure', action: 'search' },
-          { label: 'Diabetes Care', action: 'search' },
+          { label: 'Chest Pain', href: '/specialities/cardiology' },
+          { label: 'Knee Pain', href: '/specialities/orthopaedics' },
+          { label: 'Child Fever', href: '/specialities/paediatrics' },
+          { label: 'High Blood Pressure', href: '/specialities/cardiology' },
+          { label: 'Diabetes Care', href: '/specialities/general-medicine' },
         ],
-        viewAllHref: '#search-directory',
+        viewAllHref: '/#search-directory',
         viewAllLabel: 'View All',
       },
     ],
@@ -225,23 +201,19 @@ const NAV_GROUPS: NavGroup[] = [
     columns: [
       {
         links: [
-          { label: 'Pre-Visit Checklist & Guides', href: '#health-guides' },
-          {
-            label: 'OPD & Visiting Hours',
-            action: 'notice',
-            noticeTitle: 'OPD & Visiting Hours',
-            noticeDescription: HOSPITAL_INFO.hours,
-          },
-          {
-            label: 'Parking & Campus Directions',
-            action: 'notice',
-            noticeTitle: 'Parking & Directions',
-            noticeDescription: HOSPITAL_INFO.parkingNote,
-          },
-          { label: 'Why Choose CityCare', href: '#trust' },
+          { label: 'Pre-Visit Checklist & Guides', href: '/patients' },
+          { label: 'About CityCare Hospital', href: '/about' },
+          { label: 'Hospitals & Directions', href: '/hospitals' },
+          { label: 'Contact & Feedback', href: '/contact' },
         ],
       },
     ],
+    promo: {
+      image: '/images/doctor-paediatrics.jpg',
+      imageAlt: 'Warm CityCare Hospital specialist welcoming visiting families',
+      heading: 'Stress-free visits',
+      caption: 'Clear directions, covered parking & dedicated family helpdesk.',
+    },
   },
   {
     id: 'checkups',
@@ -251,15 +223,22 @@ const NAV_GROUPS: NavGroup[] = [
     columns: [
       {
         links: [
-          { label: 'Healthy Heart Package (₹2,499)', href: '#insurance' },
-          { label: 'Wellness 360 Check (₹3,999)', href: '#insurance' },
-          { label: 'Women & Family Screening (₹2,999)', href: '#insurance' },
+          { label: 'Healthy Heart Package (₹2,499)', href: '/packages' },
+          { label: 'Wellness 360 Check (₹3,999)', href: '/packages' },
+          { label: 'Women & Family Screening (₹2,999)', href: '/packages' },
+          { label: 'Senior Citizen Care Check (₹4,499)', href: '/packages' },
         ],
       },
     ],
     cta: {
       label: 'Explore Available Packages',
-      href: '#insurance',
+      href: '/packages',
+    },
+    promo: {
+      image: '/images/pkg-heart.jpg',
+      imageAlt: 'Medical stethoscope beside a heart check-up display in a bright clinic',
+      heading: 'Same-day reports',
+      caption: 'NABL-certified panels reviewed by senior physicians.',
     },
   },
   {
@@ -272,14 +251,9 @@ const NAV_GROUPS: NavGroup[] = [
         heading: 'Cashless & Billing',
         icon: 'shield',
         links: [
-          { label: 'Accepted Insurers & TPAs', href: '#insurance' },
-          { label: '4-Step Cashless Admission Guide', href: '#health-guides' },
-          {
-            label: 'Check Pre-Authorization Desk',
-            action: 'notice',
-            noticeTitle: 'Cashless TPA Helpdesk',
-            noticeDescription: `Call ${HOSPITAL_INFO.opdPhoneDisplay} with your policy e-card for a quick coverage check.`,
-          },
+          { label: 'Accepted Insurers & TPAs', href: '/packages#cashless-insurance' },
+          { label: '4-Step Cashless Admission Guide', href: '/packages#cashless-insurance' },
+          { label: 'Contact Insurance Desk', href: '/contact' },
         ],
       },
     ],
@@ -386,13 +360,13 @@ export function SiteHeader({
         <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-2 px-4 py-2.5 md:px-6 lg:px-8 lg:py-3">
           {/* Left: Brand Logo + Milestone divider */}
           <div className="flex shrink-0 items-center gap-3.5">
-            <a
-              href="#top"
+            <Link
+              href="/"
               className="flex items-center rounded-[8px]"
               aria-label="CityCare Hospital home"
             >
               <CityCareLogo />
-            </a>
+            </Link>
 
             <div
               className="hidden sm:flex items-center gap-2 border-l border-border-strong pl-3.5"
@@ -607,11 +581,11 @@ export function SiteHeader({
             })}
           </ul>
 
-          <div className="py-1.5 shrink-0">
+          <div className="py-2 shrink-0">
             <Button
               size="compact"
               onClick={() => onOpenBooking()}
-              className="px-4 xl:px-5"
+              className="px-4 sm:py-1! xl:px-5"
             >
               Book Appointment
             </Button>

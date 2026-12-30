@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
-  ArrowRight,
   Award,
   ChevronRight,
   Clock,
@@ -147,8 +147,8 @@ export function LandingPageClient() {
                 className="overflow-hidden rounded-[14px] border border-border-subtle bg-white shadow-[0_16px_40px_rgba(15,23,42,0.22)]"
               >
                 <div className="grid grid-cols-2 divide-x divide-y divide-border-subtle md:grid-cols-4 md:divide-y-0">
-                  <a
-                    href="#doctors"
+                  <Link
+                    href="/doctors"
                     className="group flex min-h-[58px] items-center justify-center gap-1.5 px-4 py-3 text-[15px] font-semibold text-primary-blue transition-colors hover:bg-soft-blue-subtle whitespace-nowrap"
                   >
                     <span>Find a Doctor</span>
@@ -156,7 +156,7 @@ export function LandingPageClient() {
                       className="h-4 w-4 shrink-0 text-primary-blue/70 transition-transform group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
-                  </a>
+                  </Link>
 
                   <button
                     type="button"
@@ -170,8 +170,8 @@ export function LandingPageClient() {
                     />
                   </button>
 
-                  <a
-                    href="#insurance"
+                  <Link
+                    href="/packages"
                     className="group flex min-h-[58px] items-center justify-center gap-1.5 px-4 py-3 text-[15px] font-semibold text-primary-blue transition-colors hover:bg-soft-blue-subtle whitespace-nowrap"
                   >
                     <span>Health Packages</span>
@@ -179,10 +179,10 @@ export function LandingPageClient() {
                       className="h-4 w-4 shrink-0 text-primary-blue/70 transition-transform group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
-                  </a>
+                  </Link>
 
-                  <a
-                    href="#specialties"
+                  <Link
+                    href="/specialities"
                     className="group flex min-h-[58px] items-center justify-center gap-1.5 px-4 py-3 text-[15px] font-semibold text-primary-blue transition-colors hover:bg-soft-blue-subtle whitespace-nowrap"
                   >
                     <span>Services</span>
@@ -190,7 +190,7 @@ export function LandingPageClient() {
                       className="h-4 w-4 shrink-0 text-primary-blue/70 transition-transform group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
-                  </a>
+                  </Link>
                 </div>
               </nav>
             </div>

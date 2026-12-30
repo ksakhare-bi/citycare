@@ -26,7 +26,7 @@ export function DoctorProfileModal({
       onClose={onClose}
       title={doctor.name}
       description={doctor.credentials}
-      maxWidthClass="max-w-xl"
+      maxWidthClass="max-w-2xl"
     >
       <div className="space-y-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">

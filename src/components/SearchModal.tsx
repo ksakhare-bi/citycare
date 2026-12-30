@@ -1,10 +1,12 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
 import { Calendar, Search, Stethoscope } from 'lucide-react';
 import { Modal } from './ui/Modal';
 import { Button } from './ui/Button';
-import { FEATURED_DOCTORS, SPECIALTIES, type Doctor } from '@/data/hospital';
+import { ALL_DOCTORS } from '@/data/directory';
+import { SPECIALTIES, type Doctor } from '@/data/hospital';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -24,7 +26,7 @@ export function SearchModal({
   const trimmed = query.trim().toLowerCase();
 
   const matchedDoctors = useMemo(() => {
-    if (!trimmed) return FEATURED_DOCTORS;
+    if (!trimmed) return ALL_DOCTORS.slice(0, 4);
     const matchingSpecialtyNames = new Set(
       SPECIALTIES.filter(
         (s) =>
@@ -33,10 +35,11 @@ export function SearchModal({
           s.commonConditions.some((c) => c.toLowerCase().includes(trimmed))
       ).map((s) => s.name)
     );
-    return FEATURED_DOCTORS.filter(
+    return ALL_DOCTORS.filter(
       (d) =>
         d.name.toLowerCase().includes(trimmed) ||
         d.specialty.toLowerCase().includes(trimmed) ||
+        d.expertise.some((e) => e.toLowerCase().includes(trimmed)) ||
         matchingSpecialtyNames.has(d.specialty) ||
         d.languages.some((l) => l.toLowerCase().includes(trimmed))
     );
@@ -60,7 +63,7 @@ export function SearchModal({
       onClose={onClose}
       title="Search doctors and care"
       description="Search by doctor name, specialty, symptom, or spoken language."
-      maxWidthClass="max-w-xl"
+      maxWidthClass="max-w-2xl"
     >
       <div>
         <label
@@ -80,21 +83,26 @@ export function SearchModal({
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Try Cardiology, Dr. Ananya, knee pain, Marathi"
+            placeholder="Try Cardiology, Dr. Meera, knee pain, Hindi"
             className="min-h-[48px] w-full rounded-[8px] border-[1.5px] border-border-subtle bg-white pl-11 pr-4 text-[16px] text-dark-text placeholder:text-muted-text focus:border-primary-teal focus:outline-none focus:ring-2 focus:ring-primary-teal/20"
           />
         </div>
 
-        <div
-          className="mt-5 space-y-5"
-          aria-live="polite"
-          aria-atomic="false"
-        >
+        <div className="mt-5 space-y-5" aria-live="polite" aria-atomic="false">
           {matchedDoctors.length > 0 && (
             <div>
-              <h3 className="text-[14px] font-semibold text-muted-text">
-                Doctors ({matchedDoctors.length})
-              </h3>
+              <div className="flex items-center justify-between">
+                <h3 className="text-[14px] font-semibold text-muted-text">
+                  Doctors ({matchedDoctors.length})
+                </h3>
+                <Link
+                  href="/doctors"
+                  onClick={onClose}
+                  className="text-[14px] font-semibold text-primary-blue hover:underline"
+                >
+                  View all
+                </Link>
+              </div>
               <ul className="mt-2 divide-y divide-border-subtle rounded-[12px] border border-border-subtle">
                 {matchedDoctors.map((doc) => (
                   <li key={doc.id}>
@@ -132,15 +140,12 @@ export function SearchModal({
               <ul className="mt-2 divide-y divide-border-subtle rounded-[12px] border border-border-subtle">
                 {matchedSpecialties.map((spec) => (
                   <li key={spec.id}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onClose();
-                        onBookSpecialty(spec.name);
-                      }}
-                      className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-soft-blue-subtle cursor-pointer"
-                    >
-                      <div className="flex min-w-0 items-start gap-3">
+                    <div className="flex w-full items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-soft-blue-subtle">
+                      <Link
+                        href={`/specialities/${spec.id}`}
+                        onClick={onClose}
+                        className="flex min-w-0 flex-1 items-start gap-3"
+                      >
                         <Stethoscope
                           className="mt-1 h-4 w-4 shrink-0 text-primary-teal-text"
                           aria-hidden="true"
@@ -153,12 +158,19 @@ export function SearchModal({
                             {spec.commonConditions.join(', ')}
                           </p>
                         </div>
-                      </div>
-                      <span className="inline-flex shrink-0 items-center gap-1 text-[14px] font-semibold text-primary-blue">
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          onBookSpecialty(spec.name);
+                        }}
+                        className="inline-flex shrink-0 items-center gap-1 text-[14px] font-semibold text-primary-blue hover:underline cursor-pointer"
+                      >
                         <Calendar className="h-4 w-4" aria-hidden="true" />
                         Book
-                      </span>
-                    </button>
+                      </button>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -178,14 +190,13 @@ export function SearchModal({
                 <Button variant="secondary" onClick={() => setQuery('')}>
                   Clear search
                 </Button>
-                <Button
-                  onClick={() => {
-                    onClose();
-                    onBookSpecialty('General Medicine');
-                  }}
+                <Link
+                  href="/doctors"
+                  onClick={onClose}
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] bg-primary-blue px-5 text-[15px] font-semibold text-white hover:bg-primary-blue-hover"
                 >
-                  Book General Medicine
-                </Button>
+                  Browse doctors
+                </Link>
               </div>
             </div>
           )}

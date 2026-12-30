@@ -18,7 +18,7 @@ export function Modal({
   title,
   description,
   children,
-  maxWidthClass = 'max-w-lg',
+  maxWidthClass = 'max-w-2xl',
 }: ModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
